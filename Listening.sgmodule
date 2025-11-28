@@ -1,0 +1,6 @@
+#!name=修改监听端口
+#!desc=修改监听端口，http代理7890，socks5代理7891
+
+[General]
+http-listen = 127.0.0.1:7890
+socks5-listen = 127.0.0.1:7891
