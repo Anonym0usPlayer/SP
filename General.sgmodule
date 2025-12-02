@@ -27,14 +27,6 @@ bypass-tun =  %APPEND% 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12
 //mysql01、redis01
 exclude-simple-hostnames = true
 
-//外部控制器访问 此选项允许外部控制器控制 Surge，例如 Surge Dashboard （macOS） 和 Surge iOS 遥控器 （iOS）。例如：key@0.0.0.0:6166
-//external-controller-access = zheshiwodemima2002@0.0.0.0:6268
-
-//使用 HTTPS 协议而不是 HTTP。必须先配置 MitM CA 证书。您需要在客户端设备上手动安装证书。
-//# http-api-tls =
-//启用此功能后，您可以通过 Web 浏览器控制 Surge。
-//http-api-web-dashboard = false
-
 //显示错误页面拒绝,如果请求是纯 HTTP 请求，则显示 REJECT 策略的错误网页。
 show-error-page-for-reject = true
 
@@ -47,8 +39,7 @@ show-error-page-for-reject = true
 internet-test-url = http://connect.rom.miui.com/generate_204
 
 //代理策略的默认测试 URL
-proxy-test-url = http://captive.apple.com
-#proxy-test-url = http://1.0.0.1/generate_204
+proxy-test-url = http://1.0.0.1/generate_204
 
 //连接测试超时（秒）
 test-timeout = 5
@@ -72,8 +63,8 @@ encrypted-dns-follow-outbound-mode = true
 
 //加密的 DNS 服务器,加密的 DNS 服务器的 URL。如果配置了加密 DNS，则传统 DNS 将仅用于测试连接并解析加密 DNS URL 中的域。
 encrypted-dns-server = https://223.6.6.6/dns-query
-
 //# , https://8.8.8.8/dns-query, https://1.1.1.1/dns-query
+
 //跳过加密的DNS服务器证书验证，这是不安全的。
 encrypted-dns-skip-cert-verification = false
 
@@ -89,11 +80,6 @@ disable-geoip-db-auto-update = false
 //iOS 系统可能会执行 SVCB 记录 DNS 查找，而不是标准 A 记录查找。这会导致 Surge 无法返回虚拟 IP 地址。因此，默认情况下，禁止 SVCB 记录查找，以强制系统执行 A 记录查找。
 allow-dns-svcb = false
 
-//UDP 流量与不支持 UDP 中继的策略匹配时的回退行为,可能的值： DIRECT 、 REJECT, 如果没有代理服务器支持 UDP 转发，可修改为「 direct 」或注释下条，但需注意同一目标主机名 TCP 请求与 UDP 请求的源地址不同所造成的隐私及安全风险。
-//# udp-policy-not-supported-behaviour = REJECT
-
-//代理的默认 UDP 测试参数, 例如： apple.com@8.8.8.8
-//# proxy-test-udp = apple.com@8.8.8.8
 //当系统负载非常高且数据包处理延迟时，启用将优先处理 UDP 数据包。也称为游戏模式
 udp-priority = false
 
